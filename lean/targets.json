@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054038-7EF8-RefutationOfBalaSComplexShiftConjectureInA086205",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "The conjecture 'for all $n\\ge0$ and all $z\\in\\mathbb C$, $D_n(z)=a_n$' is false. Here $\\binom{w}{j}=\\prod_{r=0}^{j-1}(w-r)/j!$, $D_n(z)=\\det_{1\\le i,j\\le n}\\binom{i^2+z}{j}$ and $a_n=D_n(0)$; empty determinants equal $1$. Witness: $n=1$, $z=1$, where $D_1(1)=\\binom{2}{1}=2\\ne1=a_1$ (in general $D_1(z)=1+z$). The case $n=0$ is consistent with the conjecture.",
+          "title": "Refutation of Bala's complex-shift conjecture in A086205",
+          "value": "The last formula in Bala's block in A086205 (revision 35) is labelled 'Conjecture' and asserts that, for an arbitrary complex shift, the term of the sequence whose index is the size of the matrix equals the determinant of the matrix of binomial coefficients whose upper entry is the shift added to the square of the row index and whose lower entry is the column index. Settling it is the starting point of the paper.\n\nA direct size-one computation shows that the size-one determinant at a given shift is the binomial coefficient of one plus the shift over one, that is, one plus the shift, so at shift 1 it equals 2, whereas the term of the sequence with index 1 equals 1. The failure is then explained for all sizes by the corrected formula of c1."
+        },
+        "zh": {
+          "statement": "猜想“对所有 $n\\ge0$ 与所有 $z\\in\\mathbb C$，$D_n(z)=a_n$”不成立。这里 $\\binom{w}{j}=\\prod_{r=0}^{j-1}(w-r)/j!$，$D_n(z)=\\det_{1\\le i,j\\le n}\\binom{i^2+z}{j}$，$a_n=D_n(0)$；空行列式取 $1$。反例：$n=1$，$z=1$，此时 $D_1(1)=\\binom{2}{1}=2\\ne1=a_1$（一般地 $D_1(z)=1+z$）。$n=0$ 时与猜想相容。",
+          "title": "对 A086205 中 Bala 复平移猜想的否定",
+          "value": "A086205（第 35 版）中 Bala 公式块的最后一个公式被标为“猜想”，断言对任意复数平移量，序列中下标等于矩阵阶数的那一项等于这样一个行列式：其元素是上标为行指标的平方加平移量、下标为列指标的二项式系数。解决它是本文的出发点。\n\n直接计算一阶情形：给定平移量时，一阶行列式是一加平移量取一的二项式系数，即一加平移量，故平移量为 1 时它等于 2，而序列中下标为 1 的项等于 1。随后由 c1 的修正公式对所有阶数解释该失败。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 31–33, 42–43",
+        "path": "README.md",
+        "prior_credit": "Disproved by Haobo Ma and Wenlin Zhang; the conjecture is Peter Bala's in OEIS A086205 (19-20 February 2023).",
+        "revision": "f3312b112316a4a95103dbc970308b951fb48b1b",
+        "sha256": "55129656e85ffdb41f9c2bff3d5ddb01e46bea6a07aed2e62cec153c64de36c3"
+      },
+      "state": "preparing",
+      "target_digest": "e6fbd3c0addd92c201f4258d57f3393c0de1e8cda185d1bf2e7a6cb182c04737"
+    }
+  }
 }
