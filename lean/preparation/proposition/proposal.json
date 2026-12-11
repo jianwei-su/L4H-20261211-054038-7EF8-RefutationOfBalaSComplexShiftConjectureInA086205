@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The conjecture 'for all $n\\ge0$ and all $z\\in\\mathbb C$, $D_n(z)=a_n$' is false. Here $\\binom{w}{j}=\\prod_{r=0}^{j-1}(w-r)/j!$, $D_n(z)=\\det_{1\\le i,j\\le n}\\binom{i^2+z}{j}$ and $a_n=D_n(0)$; empty determinants equal $1$. Witness: $n=1$, $z=1$, where $D_1(1)=\\binom{2}{1}=2\\ne1=a_1$ (in general $D_1(z)=1+z$). The case $n=0$ is consistent with the conjecture.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Generalized binomial coefficient, as defined in the source:\n-- \\binom{w}{j} = \\prod_{r=0}^{j-1}(w-r) / j!\nnoncomputable def gbinom (w : ℂ) (j : ℕ) : ℂ :=\n  (∏ r ∈ Finset.range j, (w - (r : ℂ))) / (Nat.factorial j : ℂ)\n\n-- D_n(z) = det_{1 ≤ i,j ≤ n} \\binom{i^2+z}{j} (one-based indices; Fin n index i stands for i+1)\nnoncomputable def shiftedDet (n : ℕ) (z : ℂ) : ℂ :=\n  Matrix.det (fun i j : Fin n => gbinom ((((i : ℕ) + 1 : ℕ) : ℂ) ^ 2 + z) ((j : ℕ) + 1))\n\n-- Bala's conjecture in A086205 (rev. 35): a(n) = D_n(z) for arbitrary complex z,\n-- where a(n) = D_n(0). The paper refutes it (n = 1, z = 1: D_1(1) = 2 ≠ 1 = a_1).\ndef wishpool_target_prop : Prop :=\n  ¬ (∀ (n : ℕ) (z : ℂ), shiftedDet n z = shiftedDet n 0)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f3312b112316a4a95103dbc970308b951fb48b1b",
+  "reading": {
+    "en": {
+      "contribution": "A direct size-one computation shows that the size-one determinant at a given shift is the binomial coefficient of one plus the shift over one, that is, one plus the shift, so at shift 1 it equals 2, whereas the term of the sequence with index 1 equals 1. The failure is then explained for all sizes by the corrected formula of c1.",
+      "credit": "Disproved by Haobo Ma and Wenlin Zhang; the conjecture is Peter Bala's in OEIS A086205 (19-20 February 2023).",
+      "motivation": "The last formula in Bala's block in A086205 (revision 35) is labelled 'Conjecture' and asserts that, for an arbitrary complex shift, the term of the sequence whose index is the size of the matrix equals the determinant of the matrix of binomial coefficients whose upper entry is the shift added to the square of the row index and whose lower entry is the column index. Settling it is the starting point of the paper.",
+      "statement": "The conjecture 'for all $n\\ge0$ and all $z\\in\\mathbb C$, $D_n(z)=a_n$' is false. Here $\\binom{w}{j}=\\prod_{r=0}^{j-1}(w-r)/j!$, $D_n(z)=\\det_{1\\le i,j\\le n}\\binom{i^2+z}{j}$ and $a_n=D_n(0)$; empty determinants equal $1$. Witness: $n=1$, $z=1$, where $D_1(1)=\\binom{2}{1}=2\\ne1=a_1$ (in general $D_1(z)=1+z$). The case $n=0$ is consistent with the conjecture.",
+      "title": "Refutation of Bala's complex-shift conjecture in A086205"
+    },
+    "zh": {
+      "contribution": "直接计算一阶情形：给定平移量时，一阶行列式是一加平移量取一的二项式系数，即一加平移量，故平移量为 1 时它等于 2，而序列中下标为 1 的项等于 1。随后由 c1 的修正公式对所有阶数解释该失败。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证否；该猜想为 Peter Bala 在 OEIS A086205 中提出（2023 年 2 月 19–20 日）。",
+      "motivation": "A086205（第 35 版）中 Bala 公式块的最后一个公式被标为“猜想”，断言对任意复数平移量，序列中下标等于矩阵阶数的那一项等于这样一个行列式：其元素是上标为行指标的平方加平移量、下标为列指标的二项式系数。解决它是本文的出发点。",
+      "statement": "猜想“对所有 $n\\ge0$ 与所有 $z\\in\\mathbb C$，$D_n(z)=a_n$”不成立。这里 $\\binom{w}{j}=\\prod_{r=0}^{j-1}(w-r)/j!$，$D_n(z)=\\det_{1\\le i,j\\le n}\\binom{i^2+z}{j}$，$a_n=D_n(0)$；空行列式取 $1$。反例：$n=1$，$z=1$，此时 $D_1(1)=\\binom{2}{1}=2\\ne1=a_1$（一般地 $D_1(z)=1+z$）。$n=0$ 时与猜想相容。",
+      "title": "对 A086205 中 Bala 复平移猜想的否定"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054038-7EF8-RefutationOfBalaSComplexShiftConjectureInA086205",
+  "review_scope": {
+    "boundary_cases": "$n=0$ is consistent with the conjecture ($D_0=1$); the failure already occurs at $n=1$.",
+    "correspondence": {
+      "conclusion": "It is not the case that $D_n(z)=a_n$ for all $n\\ge0$ and all complex $z$; witness $n=1,z=1$: $D_1(1)=2\\ne1=a_1$.",
+      "correspondence": "The paper quotes Bala's conjecture as a(n)=det(binom(i^2+z,j)) for arbitrary complex z, with a(n)=D_n(0) from the one-based PARI program; the target `¬ (∀ n z, shiftedDet n z = shiftedDet n 0)` is exactly its negation, witnessed in the source by D_1(1)=2≠1=a_1. The encoding of D_n is the same faithful one as in c1, and labelling the refutation main_result is appropriate since it is the paper's headline.",
+      "definitions": "$\\binom{w}{j}=\\prod_{r=0}^{j-1}(w-r)/j!$; $D_n(z)=\\det_{1\\le i,j\\le n}\\binom{i^2+z}{j}$ (one-based indices, as in the defining PARI program); $a(n)=a_n=D_n(0)$.",
+      "hypotheses": "None.",
+      "reviewer": "site-review--FfN1bjyGtOE0hlqEY3rt9LTo7q0QHrdnXVCZBc7S-A",
+      "scope": "Original curated target direct-0fb757442fcb170dae204fc8 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "The conjecture 'for all $n\\ge0$ and all $z\\in\\mathbb C$, $D_n(z)=a_n$' is false. Here $\\binom{w}{j}=\\prod_{r=0}^{j-1}(w-r)/j!$, $D_n(z)=\\det_{1\\le i,j\\le n}\\binom{i^2+z}{j}$ and $a_n=D_n(0)$; empty determinants equal $1$. Witness: $n=1$, $z=1$, where $D_1(1)=\\binom{2}{1}=2\\ne1=a_1$ (in general $D_1(z)=1+z$). The case $n=0$ is consistent with the conjecture."
+    },
+    "dependencies": "Direct computation; also a consequence of Theorem 1 (c1).",
+    "domains": "$n\\in\\mathbb N$, $z\\in\\mathbb C$.",
+    "nonvacuity": "Negation of a universal statement; the explicit witness is $n=1$, $z=1$ (source).",
+    "preparer": "site-publication-f3312b112316a4a95103dbc970308b951fb48b1b",
+    "reviewer": "site-review--FfN1bjyGtOE0hlqEY3rt9LTo7q0QHrdnXVCZBc7S-A",
+    "source_sha256": "55129656e85ffdb41f9c2bff3d5ddb01e46bea6a07aed2e62cec153c64de36c3",
+    "target_digest": "e6fbd3c0addd92c201f4258d57f3393c0de1e8cda185d1bf2e7a6cb182c04737"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 31–33, 42–43",
+    "path": "README.md",
+    "prior_credit": "Disproved by Haobo Ma and Wenlin Zhang; the conjecture is Peter Bala's in OEIS A086205 (19-20 February 2023).",
+    "revision": "f3312b112316a4a95103dbc970308b951fb48b1b",
+    "sha256": "55129656e85ffdb41f9c2bff3d5ddb01e46bea6a07aed2e62cec153c64de36c3"
+  },
+  "source_digest": "55129656e85ffdb41f9c2bff3d5ddb01e46bea6a07aed2e62cec153c64de36c3",
+  "sources": {
+    "README.md": {
+      "sha256": "55129656e85ffdb41f9c2bff3d5ddb01e46bea6a07aed2e62cec153c64de36c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Generalized binomial coefficient, as defined in the source:\n-- \\binom{w}{j} = \\prod_{r=0}^{j-1}(w-r) / j!\nnoncomputable def gbinom (w : ℂ) (j : ℕ) : ℂ :=\n  (∏ r ∈ Finset.range j, (w - (r : ℂ))) / (Nat.factorial j : ℂ)\n\n-- D_n(z) = det_{1 ≤ i,j ≤ n} \\binom{i^2+z}{j} (one-based indices; Fin n index i stands for i+1)\nnoncomputable def shiftedDet (n : ℕ) (z : ℂ) : ℂ :=\n  Matrix.det (fun i j : Fin n => gbinom ((((i : ℕ) + 1 : ℕ) : ℂ) ^ 2 + z) ((j : ℕ) + 1))\n\n-- Bala's conjecture in A086205 (rev. 35): a(n) = D_n(z) for arbitrary complex z,\n-- where a(n) = D_n(0). The paper refutes it (n = 1, z = 1: D_1(1) = 2 ≠ 1 = a_1).\ndef wishpool_target_prop : Prop :=\n  ¬ (∀ (n : ℕ) (z : ℂ), shiftedDet n z = shiftedDet n 0)\n",
+    "state": "preparing",
+    "target_digest": "e6fbd3c0addd92c201f4258d57f3393c0de1e8cda185d1bf2e7a6cb182c04737"
+  },
+  "target_id": "proposition"
+}
